@@ -44,12 +44,16 @@ jobs:
 
       - name: Get platform
         run: echo "PLATFORM=$(echo ${{ matrix.arch }} | sed -e 's/aarch64/arm64/g')" >> $GITHUB_ENV
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
       
       - name: Build and publish
-        uses: docker/build-push-action@master
+        uses: docker/build-push-action@v6
         with:
           context: docker
           push: true
+          provenance: false
           platforms: linux/${{ env.PLATFORM }}
           tags: ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.arch }}:${{ env.BUILD_VERSION }}
           build-args: |
