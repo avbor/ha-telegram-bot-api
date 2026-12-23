@@ -2,15 +2,22 @@
 set -e
 
 WORK_DIR="/data/telegram-bot-api"
+FILES_DIR="/media/telegram-bot-api"
 
 if [ ! -d "$WORK_DIR" ]; then
     bashio::log.info "Create workdir /data/telegram-bot-api"
     mkdir -p "$WORK_DIR/temp"
 fi
 
+if [ ! -d "$FILES_DIR" ]; then
+    bashio::log.info "Create files dir $FILES_DIR"
+    mkdir -p "$FILES_DIR"
+fi
+
 rm -rf "$WORK_DIR/temp/*"
 
 chown -R telegram-bot-api:telegram-bot-api "$WORK_DIR"
+chown -R telegram-bot-api:telegram-bot-api "$FILES_DIR"
 
 API_ID="$(bashio::config 'api_id')"
 
@@ -35,6 +42,7 @@ declare -a ARGS=(
   "--api-hash=$API_HASH"
   "--local"
   "--dir=$WORK_DIR"
+  "--files-dir=$FILES_DIR"
   "--temp-dir=$WORK_DIR/temp"
   "--verbosity=$LOG_LEVEL"
   "--http-port=8081"
